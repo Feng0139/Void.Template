@@ -1,0 +1,28 @@
+# Build artifacts
+**/bin/
+**/obj/
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+
+# Local / secret configs
+**/appsettings.*.json
+.env
+
+# Git & IDE
+.git/
+.gitignore
+.idea/
+.vs/
+.vscode/
+*.user
+*.DotSettings.user
+.DS_Store
+Thumbs.db
+
+# Docs & Compose
+README.md
+Agent.md
+docker-compose*.yml
+.env.example

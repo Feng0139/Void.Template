@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /><xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" /></xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /></xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AUTH_REQUIRED" xml:space="preserve"><value>需要身份认证</value></data>
+  <data name="ACCOUNT_NOT_FOUND" xml:space="preserve"><value>账号不存在</value></data>
+  <data name="ACCOUNT_EXISTS" xml:space="preserve"><value>账号已存在</value></data>
+  <data name="INVALID_PASSWORD" xml:space="preserve"><value>当前密码不正确</value></data>
+  <data name="INVALID_CREDENTIALS" xml:space="preserve"><value>账号或密码错误</value></data>
+  <data name="ACCOUNT_DISABLED" xml:space="preserve"><value>账号未激活</value></data>
+  <data name="INVALID_REFRESH_TOKEN" xml:space="preserve"><value>刷新令牌无效</value></data>
+  <data name="OAUTH_STATE_INVALID" xml:space="preserve"><value>OAuth state 无效</value></data>
+  <data name="OAUTH_PROVIDER_MISMATCH" xml:space="preserve"><value>OAuth 提供方不匹配</value></data>
+  <data name="OAUTH_ALREADY_BOUND" xml:space="preserve"><value>该第三方账号已被绑定</value></data>
+  <data name="OAUTH_EXCHANGE_INVALID" xml:space="preserve"><value>OAuth 交换码无效</value></data>
+  <data name="OAUTH_REGISTRATION_INVALID" xml:space="preserve"><value>OAuth 注册码无效</value></data>
+  <data name="OAUTH_BIND_INVALID" xml:space="preserve"><value>OAuth 绑定状态无效</value></data>
+  <data name="OAUTH_PROVIDER_UNSUPPORTED" xml:space="preserve"><value>不支持 OAuth 提供方“{0}”</value></data>
+  <data name="VALIDATION_FAILED" xml:space="preserve"><value>参数校验失败</value></data>
+  <data name="INTERNAL_SERVER_ERROR" xml:space="preserve"><value>服务器内部错误</value></data>
+  <data name="HANGFIRE_DASHBOARD_NO_ADMIN" xml:space="preserve"><value>仪表盘未配置管理员名单</value></data>
+  <data name="HANGFIRE_DASHBOARD_FORBIDDEN" xml:space="preserve"><value>该账号无权访问仪表盘</value></data>
+  <data name="RESOURCE_CONFLICT" xml:space="preserve"><value>资源冲突，记录已存在</value></data>
+  <data name="OAUTH_CLIENT_NOT_FOUND" xml:space="preserve"><value>OAuth 客户端不存在</value></data>
+  <data name="OAUTH_CLIENT_FORBIDDEN" xml:space="preserve"><value>无权操作该 OAuth 客户端</value></data>
+  <data name="OAUTH_CLIENT_PUBLIC_NO_SECRET" xml:space="preserve"><value>公开客户端不支持客户端密钥</value></data>
+  <data name="OAUTH_AUTHORIZE_REQUEST_INVALID" xml:space="preserve"><value>OAuth 授权请求无效或已过期</value></data>
+  <data name="OAUTH_SCOPE_INVALID" xml:space="preserve"><value>OAuth 授权范围无效</value></data>
+  <data name="OAUTH_CLIENT_PUBLIC_GRANT_INVALID" xml:space="preserve"><value>公开客户端不支持 client_credentials 授权模式</value></data>
+  <data name="RBAC_FORBIDDEN" xml:space="preserve"><value>无权访问该接口</value></data>
+  <data name="RBAC_ROLE_NOT_FOUND" xml:space="preserve"><value>角色不存在</value></data>
+  <data name="RBAC_ROLE_CODE_EXISTS" xml:space="preserve"><value>角色编码已存在</value></data>
+  <data name="RBAC_ROLE_PARENT_NOT_FOUND" xml:space="preserve"><value>父级角色不存在</value></data>
+  <data name="RBAC_BUILTIN_ROLE_PROTECTED" xml:space="preserve"><value>内置系统角色受保护，不可删除或修改关键属性</value></data>
+  <data name="RBAC_HIERARCHY_CYCLE" xml:space="preserve"><value>层级关系不能形成循环</value></data>
+  <data name="RBAC_ROLE_CONFLICT_SELF" xml:space="preserve"><value>角色不能与自身互斥</value></data>
+  <data name="RBAC_ROLE_CONFLICT_EXISTS" xml:space="preserve"><value>该角色互斥规则已存在</value></data>
+  <data name="RBAC_ROLE_CONFLICT_NOT_FOUND" xml:space="preserve"><value>角色互斥规则不存在</value></data>
+  <data name="RBAC_ROLE_CONFLICT_DETECTED" xml:space="preserve"><value>分配的角色存在互斥冲突</value></data>
+  <data name="RBAC_USER_ROLE_NOT_FOUND" xml:space="preserve"><value>用户角色关联不存在</value></data>
+  <data name="RBAC_SUPERADMIN_REQUIRED" xml:space="preserve"><value>仅活跃的超级管理员可执行该操作</value></data>
+  <data name="RBAC_BOOTSTRAP_SUPERADMIN_PROTECTED" xml:space="preserve"><value>无权修改或撤销初始超级管理员</value></data>
+  <data name="RBAC_LAST_SUPERADMIN_REQUIRED" xml:space="preserve"><value>系统至少需要保留一名活跃的超级管理员</value></data>
+  <data name="RBAC_PERMISSION_NOT_FOUND" xml:space="preserve"><value>权限不存在</value></data>
+  <data name="RBAC_PERMISSION_CODE_EXISTS" xml:space="preserve"><value>权限编码已存在</value></data>
+  <data name="RBAC_PERMISSION_PARENT_NOT_FOUND" xml:space="preserve"><value>父级权限不存在</value></data>
+  <data name="RBAC_MENU_NOT_FOUND" xml:space="preserve"><value>菜单不存在</value></data>
+  <data name="RBAC_MENU_PARENT_NOT_FOUND" xml:space="preserve"><value>父级菜单不存在</value></data>
+</root>

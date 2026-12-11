@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /><xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" /></xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /></xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="UserName.Required" xml:space="preserve"><value>用户名不能为空</value></data>
+  <data name="UserName.Length" xml:space="preserve"><value>用户名长度必须在 3 到 32 个字符之间</value></data>
+  <data name="Password.Required" xml:space="preserve"><value>密码不能为空</value></data>
+  <data name="Password.MinLength" xml:space="preserve"><value>密码长度不能少于 8 个字符</value></data>
+  <data name="Login.Required" xml:space="preserve"><value>登录账号不能为空</value></data>
+  <data name="CurrentPassword.Required" xml:space="preserve"><value>当前密码不能为空</value></data>
+  <data name="NewPassword.Required" xml:space="preserve"><value>新密码不能为空</value></data>
+  <data name="NewPassword.MinLength" xml:space="preserve"><value>新密码长度不能少于 8 个字符</value></data>
+  <data name="NewPassword.SameAsCurrent" xml:space="preserve"><value>新密码不能与当前密码相同</value></data>
+  <data name="RefreshToken.Required" xml:space="preserve"><value>刷新令牌不能为空</value></data>
+  <data name="Email.Invalid" xml:space="preserve"><value>邮箱格式不正确</value></data>
+  <data name="Provider.Required" xml:space="preserve"><value>OAuth 提供方不能为空</value></data>
+  <data name="Code.Required" xml:space="preserve"><value>授权码不能为空</value></data>
+  <data name="State.Required" xml:space="preserve"><value>state 不能为空</value></data>
+  <data name="RegistrationCode.Required" xml:space="preserve"><value>注册码不能为空</value></data>
+  <data name="OAuthFlow.Invalid" xml:space="preserve"><value>OAuth 流程无效</value></data>
+  <data name="OAuthClientName.Required" xml:space="preserve"><value>客户端名称不能为空</value></data>
+  <data name="OAuthClientName.MaxLength" xml:space="preserve"><value>客户端名称长度不能超过 100 个字符</value></data>
+  <data name="OAuthClientType.Invalid" xml:space="preserve"><value>客户端类型无效</value></data>
+  <data name="OAuthGrantTypes.Required" xml:space="preserve"><value>至少需要配置一种授权模式</value></data>
+  <data name="OAuthGrantTypes.Invalid" xml:space="preserve"><value>包含不支持的授权模式</value></data>
+  <data name="OAuthScopes.Required" xml:space="preserve"><value>至少需要配置一个授权范围</value></data>
+  <data name="OAuthRedirectUris.Required" xml:space="preserve"><value>授权码模式必须配置至少一个回调地址</value></data>
+  <data name="OAuthRedirectUris.Invalid" xml:space="preserve"><value>回调地址必须为有效的 HTTP/HTTPS 绝对地址且不能包含片段（#）</value></data>
+  <data name="OAuthRequestId.Required" xml:space="preserve"><value>授权请求 ID 不能为空</value></data>
+  <data name="OAuthClientId.Required" xml:space="preserve"><value>客户端 ID 不能为空</value></data>
+  <data name="OAuthScopes.Invalid" xml:space="preserve"><value>授权范围不能为空且不能包含空白字符</value></data>
+  <data name="OAuthGrantTypes.PublicClientCredentialsNotAllowed" xml:space="preserve"><value>公开客户端不允许配置 client_credentials 授权模式</value></data>
+  <data name="RbacCode.Required" xml:space="preserve"><value>编码不能为空</value></data>
+  <data name="RbacCode.MaxLength" xml:space="preserve"><value>编码长度不能超过 100 个字符</value></data>
+  <data name="RbacName.Required" xml:space="preserve"><value>名称不能为空</value></data>
+  <data name="RbacName.MaxLength" xml:space="preserve"><value>名称长度不能超过 100 个字符</value></data>
+  <data name="RbacStatus.Invalid" xml:space="preserve"><value>状态无效</value></data>
+  <data name="RbacType.Invalid" xml:space="preserve"><value>类型无效</value></data>
+  <data name="RbacEndpoint.Invalid" xml:space="preserve"><value>端点路径和请求方法不能为空</value></data>
+  <data name="RbacServiceName.Required" xml:space="preserve"><value>服务名称不能为空</value></data>
+</root>

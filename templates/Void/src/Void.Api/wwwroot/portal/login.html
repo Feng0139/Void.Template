@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Void · 账号登录</title>
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --card: #141922;
+        --border: #232a37;
+        --text: #e6e8ec;
+        --muted: #8b95a7;
+        --accent: #6c8cff;
+        --red: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(1200px 600px at 20% -10%, #1b2440 0%, var(--bg) 55%);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .card {
+        width: min(380px, 100%);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      }
+      h1 { margin: 0 0 4px; font-size: 1.25rem; }
+      p.sub { margin: 0 0 22px; color: var(--muted); font-size: 0.85rem; }
+      label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #0c0e13;
+        color: var(--text);
+        font-size: 0.95rem;
+      }
+      input:focus { outline: none; border-color: var(--accent); }
+      button {
+        width: 100%;
+        padding: 11px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+      button:disabled { opacity: 0.6; cursor: default; }
+      .error { color: var(--red); font-size: 0.82rem; min-height: 18px; margin-bottom: 12px; }
+      .foot { text-align: center; margin-top: 18px; font-size: 0.82rem; color: var(--muted); }
+      .foot a { color: var(--accent); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>账号登录</h1>
+      <p class="sub">登录后返回门户，选择要访问的功能。</p>
+      <form id="form">
+        <label for="login">用户名 / 邮箱</label>
+        <input id="login" name="login" autocomplete="username" required />
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <div class="error" id="error"></div>
+        <button id="submit" type="submit">登录</button>
+      </form>
+      <p class="foot">还没有账号？<a href="/portal/register">去注册</a></p>
+    </main>
+
+    <script>
+      const form = document.getElementById("form");
+      const errorEl = document.getElementById("error");
+      const submitBtn = document.getElementById("submit");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorEl.textContent = "";
+        submitBtn.disabled = true;
+        try {
+          // 1) Log in through the existing API to obtain an access token.
+          const loginRes = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              login: document.getElementById("login").value,
+              password: document.getElementById("password").value,
+            }),
+          });
+          const loginBody = await loginRes.json().catch(() => null);
+          if (!loginRes.ok || !loginBody?.success) {
+            errorEl.textContent = loginBody?.message ?? "账号或密码错误。";
+            return;
+          }
+
+          const accessToken = loginBody.data?.accessToken;
+          if (!accessToken) {
+            errorEl.textContent = "登录响应缺少访问令牌。";
+            return;
+          }
+
+          // 2) Best-effort: exchange the token for the Hangfire dashboard cookie.
+          //    Login itself has already succeeded, so a non-admin (403) must NOT block login.
+          try {
+            await fetch("/portal/session", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${accessToken}`,
+              },
+              body: JSON.stringify({ accessToken }),
+            });
+          } catch {
+            // Ignore: dashboard cookie is optional.
+          }
+
+          // Store the access token for the portal page (generic login state) and go back to /portal.
+          localStorage.setItem("accessToken", accessToken);
+          window.location.href = "/portal";
+        } catch {
+          errorEl.textContent = "网络错误，请重试。";
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

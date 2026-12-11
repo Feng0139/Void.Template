@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Entry/">
+    <Project Path="src/Void.Api/Void.Api.csproj" />
+  </Folder>
+  <Folder Name="/Library/">
+    <Project Path="src/Void.Composition/Void.Composition.csproj" />
+    <Project Path="src/Void.Core/Void.Core.csproj" />
+    <Project Path="src/Void.Message/Void.Message.csproj" />
+  </Folder>
+  <Folder Name="/Test/">
+    <Project Path="src/Void.IntegrationTest/Void.IntegrationTest.csproj" />
+    <Project Path="src/Void.UnitTest/Void.UnitTest.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /><xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" /></xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /></xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AUTH_REQUIRED" xml:space="preserve"><value>Authentication is required</value></data>
+  <data name="ACCOUNT_NOT_FOUND" xml:space="preserve"><value>Account not found</value></data>
+  <data name="ACCOUNT_EXISTS" xml:space="preserve"><value>Account already exists</value></data>
+  <data name="INVALID_PASSWORD" xml:space="preserve"><value>Current password is invalid</value></data>
+  <data name="INVALID_CREDENTIALS" xml:space="preserve"><value>Invalid credentials</value></data>
+  <data name="ACCOUNT_DISABLED" xml:space="preserve"><value>Account is not active</value></data>
+  <data name="INVALID_REFRESH_TOKEN" xml:space="preserve"><value>Refresh token is invalid</value></data>
+  <data name="OAUTH_STATE_INVALID" xml:space="preserve"><value>OAuth state is invalid</value></data>
+  <data name="OAUTH_PROVIDER_MISMATCH" xml:space="preserve"><value>OAuth provider does not match</value></data>
+  <data name="OAUTH_ALREADY_BOUND" xml:space="preserve"><value>This provider account is already bound</value></data>
+  <data name="OAUTH_EXCHANGE_INVALID" xml:space="preserve"><value>OAuth exchange code is invalid</value></data>
+  <data name="OAUTH_REGISTRATION_INVALID" xml:space="preserve"><value>OAuth registration code is invalid</value></data>
+  <data name="OAUTH_BIND_INVALID" xml:space="preserve"><value>OAuth bind state is invalid</value></data>
+  <data name="OAUTH_PROVIDER_UNSUPPORTED" xml:space="preserve"><value>OAuth provider '{0}' is not supported</value></data>
+  <data name="VALIDATION_FAILED" xml:space="preserve"><value>Validation failed</value></data>
+  <data name="INTERNAL_SERVER_ERROR" xml:space="preserve"><value>Internal server error</value></data>
+  <data name="HANGFIRE_DASHBOARD_NO_ADMIN" xml:space="preserve"><value>Dashboard admin user list is not configured</value></data>
+  <data name="HANGFIRE_DASHBOARD_FORBIDDEN" xml:space="preserve"><value>This account is not allowed to access the dashboard</value></data>
+  <data name="RESOURCE_CONFLICT" xml:space="preserve"><value>Resource conflict: record already exists</value></data>
+  <data name="OAUTH_CLIENT_NOT_FOUND" xml:space="preserve"><value>OAuth client not found</value></data>
+  <data name="OAUTH_CLIENT_FORBIDDEN" xml:space="preserve"><value>You do not have permission to access this OAuth client</value></data>
+  <data name="OAUTH_CLIENT_PUBLIC_NO_SECRET" xml:space="preserve"><value>Public clients do not have a client secret</value></data>
+  <data name="OAUTH_AUTHORIZE_REQUEST_INVALID" xml:space="preserve"><value>OAuth authorization request is invalid or expired</value></data>
+  <data name="OAUTH_SCOPE_INVALID" xml:space="preserve"><value>OAuth scope is invalid</value></data>
+  <data name="OAUTH_CLIENT_PUBLIC_GRANT_INVALID" xml:space="preserve"><value>Public clients cannot use the client_credentials grant type</value></data>
+  <data name="RBAC_FORBIDDEN" xml:space="preserve"><value>You do not have permission to access this endpoint</value></data>
+  <data name="RBAC_ROLE_NOT_FOUND" xml:space="preserve"><value>Role not found</value></data>
+  <data name="RBAC_ROLE_CODE_EXISTS" xml:space="preserve"><value>Role code already exists</value></data>
+  <data name="RBAC_ROLE_PARENT_NOT_FOUND" xml:space="preserve"><value>Parent role not found</value></data>
+  <data name="RBAC_BUILTIN_ROLE_PROTECTED" xml:space="preserve"><value>Built-in system role cannot be deleted or altered</value></data>
+  <data name="RBAC_HIERARCHY_CYCLE" xml:space="preserve"><value>Hierarchy cannot contain a cycle</value></data>
+  <data name="RBAC_ROLE_CONFLICT_SELF" xml:space="preserve"><value>A role cannot conflict with itself</value></data>
+  <data name="RBAC_ROLE_CONFLICT_EXISTS" xml:space="preserve"><value>Role conflict rule already exists</value></data>
+  <data name="RBAC_ROLE_CONFLICT_NOT_FOUND" xml:space="preserve"><value>Role conflict rule not found</value></data>
+  <data name="RBAC_ROLE_CONFLICT_DETECTED" xml:space="preserve"><value>Assigned roles violate a role conflict rule</value></data>
+  <data name="RBAC_USER_ROLE_NOT_FOUND" xml:space="preserve"><value>User role assignment not found</value></data>
+  <data name="RBAC_SUPERADMIN_REQUIRED" xml:space="preserve"><value>Only an active SuperAdmin can perform this operation</value></data>
+  <data name="RBAC_BOOTSTRAP_SUPERADMIN_PROTECTED" xml:space="preserve"><value>A later SuperAdmin cannot modify or revoke the bootstrap SuperAdmin</value></data>
+  <data name="RBAC_LAST_SUPERADMIN_REQUIRED" xml:space="preserve"><value>At least one active SuperAdmin must remain</value></data>
+  <data name="RBAC_PERMISSION_NOT_FOUND" xml:space="preserve"><value>Permission not found</value></data>
+  <data name="RBAC_PERMISSION_CODE_EXISTS" xml:space="preserve"><value>Permission code already exists</value></data>
+  <data name="RBAC_PERMISSION_PARENT_NOT_FOUND" xml:space="preserve"><value>Parent permission not found</value></data>
+  <data name="RBAC_MENU_NOT_FOUND" xml:space="preserve"><value>Menu not found</value></data>
+  <data name="RBAC_MENU_PARENT_NOT_FOUND" xml:space="preserve"><value>Parent menu not found</value></data>
+</root>

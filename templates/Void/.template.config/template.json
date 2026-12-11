@@ -1,0 +1,374 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "CLYDE.F",
+  "classifications": [
+    "Web",
+    "WebAPI",
+    "Solution"
+  ],
+  "identity": "Void.Template.WebApi",
+  "name": "Void Clean Web API Solution",
+  "shortName": "void-api",
+  "description": "Multi-project .NET 10 Web API solution template supporting local Identity Center / monolith (AuthMode=Local) and remote business microservice (AuthMode=Remote) topologies with optional API Key, OAuth Client, OAuth 2.1 Server, and centralized RBAC.",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "preferNameDirectory": true,
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            "**/[Bb]in/**",
+            "**/[Oo]bj/**",
+            "**/.template.config/**",
+            "**/.vs/**",
+            "**/.idea/**",
+            "**/.git/**",
+            "**/.DS_Store",
+            "**/*.user",
+            "**/*.DotSettings.user",
+            "**/appsettings.*.json",
+            "**/.env",
+            "**/TestResults/**"
+          ]
+        },
+        {
+          "condition": "(!IsLocalAuth)",
+          "exclude": [
+            "src/Void.Api/Authentication/Jwt/TokenIssuingEndpointAttribute.cs",
+            "src/Void.Api/Authentication/Jwt/TokenIssuingEndpointConvention.cs",
+            "src/Void.Api/Controllers/AccountController.cs",
+            "src/Void.Api/Controllers/AuthController.cs",
+            "src/Void.Api/Controllers/JwksController.cs",
+            "src/Void.Api/wwwroot/portal/login.html",
+            "src/Void.Api/wwwroot/portal/register.html",
+            "src/Void.Core/Handlers/Commands/Account/**",
+            "src/Void.Core/Handlers/Requests/Account/**",
+            "src/Void.Core/Mappings/AccountMapper.cs",
+            "src/Void.Core/Persistence/Db/Scripts/Script0001_init.sql",
+            "src/Void.Core/Persistence/Entities/Account/**",
+            "src/Void.Core/Services/Account/**",
+            "src/Void.Core/Services/Identity/AuthenticationService.cs",
+            "src/Void.Core/Services/Identity/JwtTokenService.cs",
+            "src/Void.Core/Services/Identity/PasswordHasher.cs",
+            "src/Void.Core/Services/Identity/SigningKeyProvider.cs",
+            "src/Void.Core/Validators/Account/**",
+            "src/Void.Message/Commands/Account/**",
+            "src/Void.Message/Dto/Account/**",
+            "src/Void.Message/Enum/Account/**",
+            "src/Void.Message/Requests/Account/**",
+            "src/Void.UnitTest/Services/Account/**",
+            "src/Void.UnitTest/Services/Identity/**",
+            "src/Void.UnitTest/Validators/Account/**",
+            "src/Void.IntegrationTest/Services/Account/**",
+            "src/Void.IntegrationTest/Utils/AccountUtil.cs"
+          ]
+        },
+        {
+          "condition": "(!EnableOAuthServer)",
+          "exclude": [
+            "src/Void.Api/Controllers/OAuthServerController.cs",
+            "src/Void.Api/Controllers/OAuthClientController.cs",
+            "src/Void.Core/Caching/OAuthServer/**",
+            "src/Void.Core/Exceptions/OAuthServerException.cs",
+            "src/Void.Core/Handlers/Commands/OAuthServer/**",
+            "src/Void.Core/Handlers/Requests/OAuthServer/**",
+            "src/Void.Core/Persistence/Db/Scripts/Script0004_oauth_server.sql",
+            "src/Void.Core/Persistence/Entities/OAuthServer/**",
+            "src/Void.Core/Services/OAuth/OAuthAppService.cs",
+            "src/Void.Core/Services/OAuth/OAuthServerConstants.cs",
+            "src/Void.Core/Services/OAuth/OAuthServerService.cs",
+            "src/Void.Core/Validators/OAuthServer/**",
+            "src/Void.Message/Commands/OAuthServer/**",
+            "src/Void.Message/Dto/OAuthServer/**",
+            "src/Void.Message/Enum/OAuthServer/**",
+            "src/Void.Message/Requests/OAuthServer/**",
+            "src/Void.UnitTest/Services/OAuth/OAuthAppServiceFixture.cs",
+            "src/Void.UnitTest/Services/OAuth/OAuthServerServiceFixture.cs",
+            "src/Void.IntegrationTest/Services/OAuth/OAuthAppManagementFixture.cs",
+            "src/Void.IntegrationTest/Services/OAuth/OAuthServerFlowFixture.cs"
+          ]
+        },
+        {
+          "condition": "(!EnableOAuthClient)",
+          "exclude": [
+            "src/Void.Api/Controllers/OAuthController.cs",
+            "src/Void.Core/Caching/OAuth/**",
+            "src/Void.Core/Handlers/Commands/OAuth/**",
+            "src/Void.Core/Persistence/Db/Scripts/Script0003_oauth_client.sql",
+            "src/Void.Core/Persistence/Entities/Account/UserAccountOAuthBinding.cs",
+            "src/Void.Core/Services/OAuth/IOAuthProvider.cs",
+            "src/Void.Core/Services/OAuth/OAuthClientService.cs",
+            "src/Void.Core/Validators/OAuth/**",
+            "src/Void.Message/Commands/OAuth/**",
+            "src/Void.Message/Dto/OAuth/**",
+            "src/Void.Message/Enum/Identity/OAuthFlow.cs"
+          ]
+        },
+        {
+          "condition": "(!EnableAnyOAuth)",
+          "exclude": [
+            "src/Void.Core/Options/OAuthOptions.cs"
+          ]
+        },
+        {
+          "condition": "(!EnableApiKey)",
+          "exclude": [
+            "src/Void.Api/Authentication/ApiKey/**",
+            "src/Void.Composition/Caching/ApiKey/**",
+            "src/Void.Core/Caching/ApiKey/**",
+            "src/Void.Core/Jobs/FlushApiKeyActivityJob.cs",
+            "src/Void.Core/Persistence/Db/Scripts/Script0002_api_keys.sql",
+            "src/Void.Core/Persistence/Entities/ApiKey/**"
+          ]
+        },
+        {
+          "condition": "(!EnableRbacCenter)",
+          "exclude": [
+            "src/Void.Api/Controllers/SecurityController.cs",
+            "src/Void.Api/HostedServices/EndpointInitializationHostedService.cs",
+            "src/Void.Core/Handlers/Commands/Security/**",
+            "src/Void.Core/Handlers/Requests/Security/**",
+            "src/Void.Core/Persistence/Db/Scripts/Script0005_rbac.sql",
+            "src/Void.Core/Persistence/Entities/Security/**",
+            "src/Void.Core/Services/Security/EndpointService.cs",
+            "src/Void.Core/Services/Security/MenuService.cs",
+            "src/Void.Core/Services/Security/PermissionService.cs",
+            "src/Void.Core/Services/Security/RoleService.cs",
+            "src/Void.Core/Services/Security/SecurityBootstrapService.cs",
+            "src/Void.Core/Services/Security/SecurityService.cs",
+            "src/Void.Core/Services/Security/UserRoleService.cs",
+            "src/Void.Core/Validators/Security/**",
+            "src/Void.Message/Commands/Security/**",
+            "src/Void.Message/Constants/Security/**",
+            "src/Void.Message/Dto/Security/AuthorizedMenuDto.cs",
+            "src/Void.Message/Dto/Security/AuthorizedPermissionDto.cs",
+            "src/Void.Message/Dto/Security/AuthorizedRoleDto.cs",
+            "src/Void.Message/Dto/Security/CurrentUserPermissionsDto.cs",
+            "src/Void.Message/Dto/Security/EndpointDto.cs",
+            "src/Void.Message/Dto/Security/MenuDto.cs",
+            "src/Void.Message/Dto/Security/MenuTreeNodeDto.cs",
+            "src/Void.Message/Dto/Security/PermissionDto.cs",
+            "src/Void.Message/Dto/Security/PermissionEndpointDto.cs",
+            "src/Void.Message/Dto/Security/PermissionEndpointItem.cs",
+            "src/Void.Message/Dto/Security/PermissionTreeNodeDto.cs",
+            "src/Void.Message/Dto/Security/RoleConflictMatrixDto.cs",
+            "src/Void.Message/Dto/Security/RoleDto.cs",
+            "src/Void.Message/Dto/Security/RoleTreeNodeDto.cs",
+            "src/Void.Message/Dto/Security/UserRoleDto.cs",
+            "src/Void.Message/Dto/Security/UserRolesResultDto.cs",
+            "src/Void.Message/Enum/Security/**",
+            "src/Void.Message/Requests/Security/**",
+            "src/Void.UnitTest/Services/Security/SecurityUnitFixture.cs",
+            "src/Void.IntegrationTest/Services/Security/**",
+            "src/Void.IntegrationTest/Utils/SecurityUtil.cs"
+          ]
+        },
+        {
+          "condition": "(!EnableRbacClient)",
+          "exclude": [
+            "src/Void.Api/HostedServices/RemoteEndpointRegistrationHostedService.cs",
+            "src/Void.Core/Services/Security/RemoteSecurityClient.cs",
+            "src/Void.Core/Services/Security/RemoteSecurityService.cs",
+            "src/Void.UnitTest/Services/Security/RemoteSecurityServiceFixture.cs"
+          ]
+        },
+        {
+          "condition": "(!IncludeRBAC)",
+          "exclude": [
+            "src/Void.Api/Filters/SecurityAttribute.cs",
+            "src/Void.Core/Options/SecurityOptions.cs",
+            "src/Void.Core/Services/Security/IEndpointAuthorizationService.cs",
+            "src/Void.Core/Services/Security/SecurityEndpointNormalizer.cs",
+            "src/Void.Message/Attributes/SkipPermissionCheckAttribute.cs",
+            "src/Void.Message/Dto/Security/EndpointAccessItem.cs",
+            "src/Void.Message/Dto/Security/ServiceEndpointItem.cs",
+            "src/Void.Message/Dto/Security/UserEndpointAccessSnapshotDto.cs"
+          ]
+        }
+      ]
+    }
+  ],
+  "forms": {
+    "beforeFirstDot": {
+      "identifier": "replace",
+      "pattern": "\\.[\\s\\S]*$",
+      "replacement": ""
+    },
+    "stripNonAlphaNum": {
+      "identifier": "replace",
+      "pattern": "[^a-zA-Z0-9]+",
+      "replacement": ""
+    },
+    "prefixDigitWithUnderscore": {
+      "identifier": "replace",
+      "pattern": "^([0-9])",
+      "replacement": "_$1"
+    },
+    "firstUpper": {
+      "identifier": "firstUpperCase"
+    },
+    "rootPrefix": {
+      "identifier": "chain",
+      "steps": [
+        "beforeFirstDot",
+        "stripNonAlphaNum",
+        "prefixDigitWithUnderscore",
+        "firstUpper"
+      ]
+    },
+    "splitCamel": {
+      "identifier": "replace",
+      "pattern": "([a-z0-9])([A-Z])",
+      "replacement": "$1_$2"
+    },
+    "nonAlphaNumToUnderscore": {
+      "identifier": "replace",
+      "pattern": "[^a-zA-Z0-9]+",
+      "replacement": "_"
+    },
+    "trimUnderscores": {
+      "identifier": "replace",
+      "pattern": "^_+|_+$",
+      "replacement": ""
+    },
+    "lowerInvariant": {
+      "identifier": "lowerCaseInvariant"
+    },
+    "localToIssuer": {
+      "identifier": "replace",
+      "pattern": "^Local$",
+      "replacement": "\"Mode\": \"Issuer\""
+    },
+    "remoteToValidator": {
+      "identifier": "replace",
+      "pattern": "^Remote$",
+      "replacement": "\"Mode\": \"Validator\""
+    },
+    "authModeToJwtModeJson": {
+      "identifier": "chain",
+      "steps": [
+        "localToIssuer",
+        "remoteToValidator"
+      ]
+    },
+    "databaseName": {
+      "identifier": "chain",
+      "steps": [
+        "splitCamel",
+        "nonAlphaNumToUnderscore",
+        "trimUnderscores",
+        "lowerInvariant"
+      ]
+    }
+  },
+  "symbols": {
+    "SolutionName": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "identity",
+      "replaces": "Void.Template",
+      "fileRename": "Void.Template"
+    },
+    "RootPrefix": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "rootPrefix",
+      "replaces": "Void",
+      "fileRename": "Void"
+    },
+    "DatabaseName": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "databaseName",
+      "replaces": "void_template"
+    },
+    "HttpPort": {
+      "type": "parameter",
+      "datatype": "integer",
+      "defaultValue": "3399",
+      "replaces": "3399",
+      "description": "Default HTTP port for local launch and Docker container."
+    },
+    "AuthMode": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "Local",
+      "description": "Authentication & authorization topology: 'Local' (Identity Center / monolith issuing JWTs) or 'Remote' (business microservice validating JWTs via JWKS and consuming centralized RBAC).",
+      "choices": [
+        {
+          "choice": "Local",
+          "description": "Identity Center or monolith: manages local accounts, issues JWTs/JWKS, and hosts RBAC Center when --IncludeRBAC is enabled."
+        },
+        {
+          "choice": "Remote",
+          "description": "Business microservice: validates JWTs from the Identity Center via JWKS, omits local accounts/OAuth, and runs as RBAC Client when --IncludeRBAC is enabled."
+        }
+      ]
+    },
+    "IncludeOAuthServer": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Include OAuth 2.1 / OIDC Authorization Server and client app management (requires AuthMode=Local)."
+    },
+    "IncludeOAuthClient": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Include external OAuth provider integration (requires AuthMode=Local)."
+    },
+    "IncludeApiKey": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Include System & User API Key authentication and Redis usage tracking (automatically enabled when AuthMode=Local and IncludeRBAC=true)."
+    },
+    "IncludeRBAC": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Include RBAC authorization: full centralized RBAC Center under AuthMode=Local (auto-enables ApiKey), or lightweight cached RBAC Client under AuthMode=Remote."
+    },
+    "JwtModeSetting": {
+      "type": "derived",
+      "valueSource": "AuthMode",
+      "valueTransform": "authModeToJwtModeJson",
+      "replaces": "\"Mode\": \"Issuer\""
+    },
+    "IsLocalAuth": {
+      "type": "computed",
+      "value": "(AuthMode == \"Local\")"
+    },
+    "IsRemoteAuth": {
+      "type": "computed",
+      "value": "(AuthMode == \"Remote\")"
+    },
+    "EnableOAuthServer": {
+      "type": "computed",
+      "value": "(IncludeOAuthServer && IsLocalAuth)"
+    },
+    "EnableOAuthClient": {
+      "type": "computed",
+      "value": "(IncludeOAuthClient && IsLocalAuth)"
+    },
+    "EnableAnyOAuth": {
+      "type": "computed",
+      "value": "(EnableOAuthServer || EnableOAuthClient)"
+    },
+    "EnableRbacCenter": {
+      "type": "computed",
+      "value": "(IncludeRBAC && IsLocalAuth)"
+    },
+    "EnableRbacClient": {
+      "type": "computed",
+      "value": "(IncludeRBAC && IsRemoteAuth)"
+    },
+    "EnableApiKey": {
+      "type": "computed",
+      "value": "(IncludeApiKey || EnableRbacCenter)"
+    }
+  }
+}

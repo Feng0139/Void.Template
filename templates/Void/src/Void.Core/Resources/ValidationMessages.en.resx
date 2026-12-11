@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /><xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" /></xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /></xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="UserName.Required" xml:space="preserve"><value>User name is required</value></data>
+  <data name="UserName.Length" xml:space="preserve"><value>User name must be between 3 and 32 characters</value></data>
+  <data name="Password.Required" xml:space="preserve"><value>Password is required</value></data>
+  <data name="Password.MinLength" xml:space="preserve"><value>Password must be at least 8 characters</value></data>
+  <data name="Login.Required" xml:space="preserve"><value>Login is required</value></data>
+  <data name="CurrentPassword.Required" xml:space="preserve"><value>Current password is required</value></data>
+  <data name="NewPassword.Required" xml:space="preserve"><value>New password is required</value></data>
+  <data name="NewPassword.MinLength" xml:space="preserve"><value>New password must be at least 8 characters</value></data>
+  <data name="NewPassword.SameAsCurrent" xml:space="preserve"><value>New password must differ from the current password</value></data>
+  <data name="RefreshToken.Required" xml:space="preserve"><value>Refresh token is required</value></data>
+  <data name="Email.Invalid" xml:space="preserve"><value>Email format is invalid</value></data>
+  <data name="Provider.Required" xml:space="preserve"><value>OAuth provider is required</value></data>
+  <data name="Code.Required" xml:space="preserve"><value>Authorization code is required</value></data>
+  <data name="State.Required" xml:space="preserve"><value>State is required</value></data>
+  <data name="RegistrationCode.Required" xml:space="preserve"><value>Registration code is required</value></data>
+  <data name="OAuthFlow.Invalid" xml:space="preserve"><value>OAuth flow is invalid</value></data>
+  <data name="OAuthClientName.Required" xml:space="preserve"><value>Client name is required</value></data>
+  <data name="OAuthClientName.MaxLength" xml:space="preserve"><value>Client name must not exceed 100 characters</value></data>
+  <data name="OAuthClientType.Invalid" xml:space="preserve"><value>Client type is invalid</value></data>
+  <data name="OAuthGrantTypes.Required" xml:space="preserve"><value>At least one grant type is required</value></data>
+  <data name="OAuthGrantTypes.Invalid" xml:space="preserve"><value>One or more grant types are not supported</value></data>
+  <data name="OAuthScopes.Required" xml:space="preserve"><value>At least one scope is required</value></data>
+  <data name="OAuthRedirectUris.Required" xml:space="preserve"><value>At least one redirect URI is required for authorization_code grant</value></data>
+  <data name="OAuthRedirectUris.Invalid" xml:space="preserve"><value>Redirect URIs must be valid absolute HTTP/HTTPS URLs without fragments</value></data>
+  <data name="OAuthRequestId.Required" xml:space="preserve"><value>Authorization request ID is required</value></data>
+  <data name="OAuthClientId.Required" xml:space="preserve"><value>Client ID is required</value></data>
+  <data name="OAuthScopes.Invalid" xml:space="preserve"><value>Scopes must be non-empty and must not contain whitespace</value></data>
+  <data name="OAuthGrantTypes.PublicClientCredentialsNotAllowed" xml:space="preserve"><value>Public clients cannot configure the client_credentials grant type</value></data>
+  <data name="RbacCode.Required" xml:space="preserve"><value>Code is required</value></data>
+  <data name="RbacCode.MaxLength" xml:space="preserve"><value>Code must not exceed 100 characters</value></data>
+  <data name="RbacName.Required" xml:space="preserve"><value>Name is required</value></data>
+  <data name="RbacName.MaxLength" xml:space="preserve"><value>Name must not exceed 100 characters</value></data>
+  <data name="RbacStatus.Invalid" xml:space="preserve"><value>Status is invalid</value></data>
+  <data name="RbacType.Invalid" xml:space="preserve"><value>Type is invalid</value></data>
+  <data name="RbacEndpoint.Invalid" xml:space="preserve"><value>Endpoint path and HTTP method are required</value></data>
+  <data name="RbacServiceName.Required" xml:space="preserve"><value>Service name is required</value></data>
+</root>
