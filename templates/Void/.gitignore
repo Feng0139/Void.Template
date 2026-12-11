@@ -1,0 +1,38 @@
+# ===== 构建产物 =====
+bin/
+obj/
+/packages/
+artifacts/
+*.nupkg
+*.snupkg
+
+# ===== 环境配置（仅保留 appsettings.json 与 .env.example）=====
+appsettings.*.json
+.env
+
+# ===== JetBrains（Rider / ReSharper）=====
+.idea/
+.fleet/
+_ReSharper*/
+*.DotSettings.user
+riderModule.iml
+*.sln.iml
+/_ReSharper.Caches/
+
+# ===== Visual Studio =====
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user
+*.publishproj
+*.pubxml
+
+# ===== VS Code =====
+.vscode/
+.history/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db

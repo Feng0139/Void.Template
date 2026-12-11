@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageType>Template</PackageType>
+        <PackageVersion>1.0.0</PackageVersion>
+        <PackageId>Void.Template</PackageId>
+        <Title>Void Clean Web API Template</Title>
+        <Authors>CLYDE.F</Authors>
+        <Description>Multi-project .NET 10 Web API solution template featuring DryIoc, Mediator, EF Core (PostgreSQL), DbUp, Redis, Hangfire, Scalar, and JWT/API Key/OAuth authentication.</Description>
+        <PackageTags>dotnet-new;templates;webapi;clean-architecture;postgresql;redis;hangfire;scalar</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <TargetFramework>net10.0</TargetFramework>
+
+        <EnableDefaultItems>false</EnableDefaultItems>
+        <IncludeContentInPack>true</IncludeContentInPack>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <ContentTargetFolders>content</ContentTargetFolders>
+        <NoWarn>$(NoWarn);NU5128</NoWarn>
+        <NoDefaultExcludes>true</NoDefaultExcludes>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="README.md" Pack="true" PackagePath="\" />
+        <Content Include="templates\**\*"
+                 Exclude="templates\**\bin\**;templates\**\obj\**;templates\**\.idea\**;templates\**\.vs\**;templates\**\*.user;templates\**\*.DotSettings.user;templates\**\.DS_Store;templates\**\appsettings.*.json;templates\**\.env;templates\**\TestResults\**" />
+    </ItemGroup>
+
+</Project>

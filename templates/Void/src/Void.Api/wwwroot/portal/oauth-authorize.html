@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Void · 授权确认</title>
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --card: #141922;
+        --surface: #0c0e13;
+        --border: #232a37;
+        --text: #e6e8ec;
+        --muted: #8b95a7;
+        --accent: #6c8cff;
+        --accent-soft: rgba(108, 140, 255, 0.14);
+        --green: #4ade80;
+        --green-soft: rgba(74, 222, 128, 0.12);
+        --red: #f87171;
+        --red-soft: rgba(248, 113, 113, 0.12);
+        --amber: #fbbf24;
+        --amber-soft: rgba(251, 191, 36, 0.12);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background:
+          radial-gradient(1000px 560px at 18% -12%, rgba(44, 65, 130, 0.42) 0%, transparent 60%),
+          radial-gradient(800px 500px at 90% 110%, rgba(76, 56, 132, 0.22) 0%, transparent 55%),
+          var(--bg);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .card {
+        width: min(460px, 100%);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 30px 28px 26px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid rgba(108, 140, 255, 0.25);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+      h1 { margin: 0 0 8px; font-size: 1.32rem; font-weight: 600; }
+      .sub { margin: 0 0 20px; font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+      .panel[hidden], .tfa-wrap[hidden] { display: none; }
+      label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+      input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.94rem;
+        transition: border-color 0.15s ease;
+      }
+      input:focus { outline: none; border-color: var(--accent); }
+      .tfa-wrap {
+        padding: 12px 12px 2px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        background: var(--amber-soft);
+      }
+      .tfa-wrap label { color: var(--amber); font-weight: 500; }
+      .tfa-wrap input {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        letter-spacing: 0.14em;
+        margin-bottom: 10px;
+      }
+      .tfa-toggle {
+        display: inline-block;
+        background: none;
+        border: 0;
+        padding: 0;
+        margin: -4px 0 14px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        cursor: pointer;
+      }
+      .tfa-toggle:hover { color: var(--accent); }
+      .client-box {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+      .client-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .client-name { font-size: 1.02rem; font-weight: 600; word-break: break-word; }
+      .tag {
+        flex-shrink: 0;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 999px;
+      }
+      .tag.dynamic {
+        color: var(--amber);
+        background: var(--amber-soft);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+      }
+      .tag.static {
+        color: var(--green);
+        background: var(--green-soft);
+        border: 1px solid rgba(74, 222, 128, 0.25);
+      }
+      .client-desc {
+        margin: 0 0 10px;
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.5;
+        word-break: break-word;
+      }
+      .meta-row {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(35, 42, 55, 0.7);
+      }
+      .meta-label { font-size: 0.74rem; color: var(--muted); }
+      .meta-val {
+        font-size: 0.78rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--text);
+        word-break: break-all;
+      }
+      .scope-title {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      .scope-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      .scope-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        cursor: pointer;
+        margin-bottom: 0;
+      }
+      .scope-item input[type="checkbox"] {
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+      .scope-code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.84rem;
+        color: var(--text);
+        font-weight: 500;
+      }
+      .scope-desc {
+        display: block;
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .btn-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .btn {
+        width: 100%;
+        padding: 11px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.92rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: filter 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover:not(:disabled) { filter: brightness(1.07); }
+      .btn:disabled { opacity: 0.6; cursor: default; }
+      .btn.secondary {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .btn.secondary:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
+      .alert {
+        display: none;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        margin-bottom: 14px;
+      }
+      .alert.error {
+        display: block;
+        color: var(--red);
+        background: var(--red-soft);
+        border: 1px solid rgba(248, 113, 113, 0.25);
+      }
+      .alert.warn {
+        display: block;
+        color: var(--amber);
+        background: var(--amber-soft);
+        border: 1px solid rgba(251, 191, 36, 0.25);
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .foot a, .link-btn {
+        color: var(--accent);
+        text-decoration: none;
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+      }
+      .foot a:hover, .link-btn:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">◆ Void OAuth</div>
+
+      <div class="alert" id="globalAlert" role="alert"></div>
+
+      <section id="loadingPanel" class="panel">
+        <h1>正在加载授权请求…</h1>
+        <p class="sub" id="loadingText">正在验证登录状态与客户端信息，请稍候。</p>
+      </section>
+
+      <section id="loginPanel" class="panel" hidden>
+        <h1>登录以继续授权</h1>
+        <p class="sub">请先登录你的 Void 账号，随后确认是否向应用授予访问权限。</p>
+
+        <form id="loginForm">
+          <label for="login">用户名 / 邮箱</label>
+          <input id="login" type="text" name="login" placeholder="请输入用户名或邮箱" autocomplete="username" required />
+
+          <label for="password">密码</label>
+          <input id="password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required />
+
+          <button id="tfaToggle" class="tfa-toggle" type="button">+ 输入双因素认证码 (2FA)</button>
+
+          <div id="tfaWrap" class="tfa-wrap" hidden>
+            <label for="twoFactorCode">双因素认证验证码 / 恢复码</label>
+            <input id="twoFactorCode" type="text" name="twoFactorCode" placeholder="6 位动态码或恢复码" autocomplete="one-time-code" />
+          </div>
+
+          <button id="loginSubmit" class="btn" type="submit">登录并继续</button>
+        </form>
+
+        <div class="foot">
+          <span>还没有账号？<a href="/portal/register">注册账号</a></span>
+        </div>
+      </section>
+
+      <section id="consentPanel" class="panel" hidden>
+        <h1>确认应用授权</h1>
+        <p class="sub">以下应用正在请求以你的身份访问 Void 服务，请核对应用信息后再决定是否同意。</p>
+
+        <div class="client-box">
+          <div class="client-head">
+            <span class="client-name" id="clientName"></span>
+            <span class="tag" id="clientTypeTag"></span>
+          </div>
+          <p class="client-desc" id="clientDesc" hidden></p>
+          <div class="meta-row">
+            <span class="meta-label">Client ID</span>
+            <span class="meta-val" id="clientIdVal"></span>
+          </div>
+          <div class="meta-row" id="redirectRow" hidden>
+            <span class="meta-label">授权回调地址</span>
+            <span class="meta-val" id="redirectUriVal"></span>
+          </div>
+        </div>
+
+        <p class="scope-title">请求的权限范围</p>
+        <div class="scope-list" id="scopeList"></div>
+
+        <div class="btn-row">
+          <button id="denyBtn" class="btn secondary" type="button">拒绝</button>
+          <button id="approveBtn" class="btn" type="button">同意授权</button>
+        </div>
+
+        <div class="foot">
+          <span id="signedInUser"></span>
+          <button id="switchAccountBtn" class="link-btn" type="button">切换账号</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const SCOPE_DESCRIPTIONS = {
+        openid: "验证你的唯一身份标识（OIDC）",
+        profile: "读取你的基本资料（昵称等）",
+        email: "读取你的邮箱地址与验证状态",
+        offline_access: "允许应用在离线时持续刷新访问令牌"
+      };
+
+      const requestId = new URLSearchParams(window.location.search).get("request_id")?.trim() ?? "";
+      const globalAlert = document.getElementById("globalAlert");
+      const loadingPanel = document.getElementById("loadingPanel");
+      const loadingText = document.getElementById("loadingText");
+      const loginPanel = document.getElementById("loginPanel");
+      const consentPanel = document.getElementById("consentPanel");
+
+      const loginForm = document.getElementById("loginForm");
+      const loginSubmit = document.getElementById("loginSubmit");
+      const loginInput = document.getElementById("login");
+      const passwordInput = document.getElementById("password");
+      const tfaToggle = document.getElementById("tfaToggle");
+      const tfaWrap = document.getElementById("tfaWrap");
+      const tfaInput = document.getElementById("twoFactorCode");
+
+      const clientNameEl = document.getElementById("clientName");
+      const clientTypeTag = document.getElementById("clientTypeTag");
+      const clientDescEl = document.getElementById("clientDesc");
+      const clientIdVal = document.getElementById("clientIdVal");
+      const redirectRow = document.getElementById("redirectRow");
+      const redirectUriVal = document.getElementById("redirectUriVal");
+      const scopeListEl = document.getElementById("scopeList");
+      const signedInUserEl = document.getElementById("signedInUser");
+      const approveBtn = document.getElementById("approveBtn");
+      const denyBtn = document.getElementById("denyBtn");
+      const switchAccountBtn = document.getElementById("switchAccountBtn");
+
+      function showAlert(text, kind = "error") {
+        if (!text) {
+          globalAlert.className = "alert";
+          globalAlert.textContent = "";
+          return;
+        }
+        globalAlert.className = `alert ${kind}`;
+        globalAlert.textContent = text;
+      }
+
+      function showPanel(panel) {
+        loadingPanel.hidden = panel !== loadingPanel;
+        loginPanel.hidden = panel !== loginPanel;
+        consentPanel.hidden = panel !== consentPanel;
+      }
+
+      function getToken() {
+        return sessionStorage.getItem("oauthAccessToken") || localStorage.getItem("accessToken") || "";
+      }
+
+      function setToken(token) {
+        sessionStorage.setItem("oauthAccessToken", token);
+      }
+
+      function clearToken() {
+        sessionStorage.removeItem("oauthAccessToken");
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+      }
+
+      function parseJwtUserLabel(token) {
+        try {
+          const payloadB64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+          const json = decodeURIComponent(
+            atob(payloadB64)
+              .split("")
+              .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+              .join("")
+          );
+          const payload = JSON.parse(json);
+          const name =
+            payload["http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name"]
+            || payload.unique_name
+            || payload.name
+            || payload.preferred_username
+            || payload.sub;
+          return name ? `当前账号：${name}` : "已登录";
+        } catch {
+          return "已登录";
+        }
+      }
+
+      tfaToggle.addEventListener("click", () => {
+        tfaWrap.hidden = false;
+        tfaToggle.hidden = true;
+        tfaInput.focus();
+      });
+
+      function renderConsent(ctx, token) {
+        clientNameEl.textContent = ctx.clientName || ctx.clientId;
+        if (ctx.isDynamicClient) {
+          clientTypeTag.textContent = "动态注册应用";
+          clientTypeTag.className = "tag dynamic";
+        } else {
+          clientTypeTag.textContent = "已注册应用";
+          clientTypeTag.className = "tag static";
+        }
+
+        if (ctx.clientDescription) {
+          clientDescEl.textContent = ctx.clientDescription;
+          clientDescEl.hidden = false;
+        } else {
+          clientDescEl.hidden = true;
+        }
+
+        clientIdVal.textContent = ctx.clientId;
+        if (ctx.redirectUri) {
+          redirectUriVal.textContent = ctx.redirectUri;
+          redirectRow.hidden = false;
+        } else {
+          redirectRow.hidden = true;
+        }
+
+        scopeListEl.replaceChildren();
+        (ctx.scopes || []).forEach((scope) => {
+          const label = document.createElement("label");
+          label.className = "scope-item";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.value = scope;
+          checkbox.checked = true;
+
+          const body = document.createElement("span");
+          const code = document.createElement("span");
+          code.className = "scope-code";
+          code.textContent = scope;
+          body.appendChild(code);
+
+          if (SCOPE_DESCRIPTIONS[scope]) {
+            const desc = document.createElement("span");
+            desc.className = "scope-desc";
+            desc.textContent = SCOPE_DESCRIPTIONS[scope];
+            body.appendChild(desc);
+          }
+
+          label.appendChild(checkbox);
+          label.appendChild(body);
+          scopeListEl.appendChild(label);
+        });
+
+        signedInUserEl.textContent = parseJwtUserLabel(token);
+        showPanel(consentPanel);
+      }
+
+      async function loadAuthorizeContext() {
+        showAlert("");
+        if (!requestId) {
+          showPanel(loadingPanel);
+          loadingText.textContent = "缺少有效的 request_id 参数，请从客户端重新发起授权请求。";
+          showAlert("无效的授权请求链接（缺少 request_id）。");
+          return;
+        }
+
+        const token = getToken();
+        if (!token) {
+          showPanel(loginPanel);
+          loginInput.focus();
+          return;
+        }
+
+        showPanel(loadingPanel);
+        loadingText.textContent = "正在获取授权请求详情…";
+
+        try {
+          const res = await fetch(`/api/oauth/authorize/context?request_id=${encodeURIComponent(requestId)}`, {
+            headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store"
+          });
+
+          if (res.status === 401) {
+            clearToken();
+            showPanel(loginPanel);
+            showAlert("登录已过期，请重新登录以继续授权。", "warn");
+            loginInput.focus();
+            return;
+          }
+
+          const body = await res.json().catch(() => null);
+          if (!res.ok || !body?.success || !body?.data) {
+            loadingText.textContent = "该授权请求可能已过期或已被使用，请返回客户端重新发起登录。";
+            showAlert(body?.message ?? "无法加载授权请求。");
+            return;
+          }
+
+          if (body.data.canAutoApprove) {
+            loadingText.textContent = "已存在有效授权记录，正在自动完成跳转…";
+            await submitDecision("approve", body.data.scopes);
+            return;
+          }
+
+          renderConsent(body.data, token);
+        } catch {
+          loadingText.textContent = "请检查网络连接后刷新页面重试。";
+          showAlert("网络错误，无法连接到授权服务器。");
+        }
+      }
+
+      async function submitDecision(action, overrideScopes = null) {
+        const token = getToken();
+        if (!token) {
+          showPanel(loginPanel);
+          showAlert("登录已过期，请重新登录。", "warn");
+          return;
+        }
+
+        let bodyPayload = { requestId };
+        if (action === "approve") {
+          const grantedScopes = overrideScopes
+            ?? Array.from(scopeListEl.querySelectorAll('input[type="checkbox"]:checked')).map((el) => el.value);
+          if (grantedScopes.length === 0) {
+            showAlert("请至少勾选一个权限范围，或点击「拒绝」。", "warn");
+            return;
+          }
+          bodyPayload = { requestId, grantedScopes };
+        }
+
+        approveBtn.disabled = true;
+        denyBtn.disabled = true;
+        showAlert("");
+
+        try {
+          const res = await fetch(`/api/oauth/authorize/${action}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify(bodyPayload)
+          });
+
+          if (res.status === 401) {
+            clearToken();
+            showPanel(loginPanel);
+            showAlert("登录已过期，请重新登录。", "warn");
+            return;
+          }
+
+          const body = await res.json().catch(() => null);
+          const redirectUri = body?.data?.redirectUri;
+          if (!res.ok || !body?.success || !redirectUri) {
+            showAlert(body?.message ?? "提交授权决定失败，请返回客户端重试。");
+            return;
+          }
+
+          showPanel(loadingPanel);
+          loadingText.textContent = action === "approve" ? "授权成功，正在返回客户端…" : "已拒绝授权，正在返回客户端…";
+          window.location.replace(redirectUri);
+        } catch {
+          showAlert("网络错误，请稍后重试。");
+        } finally {
+          approveBtn.disabled = false;
+          denyBtn.disabled = false;
+        }
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        showAlert("");
+
+        const loginValue = loginInput.value.trim();
+        if (!loginValue) {
+          showAlert("请输入用户名或邮箱。");
+          return;
+        }
+
+        const payload = { login: loginValue, password: passwordInput.value };
+        const tfaCode = tfaInput.value.trim();
+        if (tfaCode) payload.twoFactorCode = tfaCode;
+
+        loginSubmit.disabled = true;
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const body = await res.json().catch(() => null);
+
+          if (!res.ok || !body?.success) {
+            if (body?.errorCode === "TWO_FACTOR_CODE_REQUIRED") {
+              tfaWrap.hidden = false;
+              tfaToggle.hidden = true;
+              tfaInput.focus();
+              showAlert("该账号已开启双因素认证，请输入 6 位动态验证码或恢复码。", "warn");
+              return;
+            }
+            showAlert(body?.message ?? "账号或密码错误。");
+            return;
+          }
+
+          const accessToken = body.data?.accessToken;
+          if (!accessToken) {
+            showAlert("登录响应缺少访问令牌。");
+            return;
+          }
+
+          setToken(accessToken);
+          passwordInput.value = "";
+          tfaInput.value = "";
+          await loadAuthorizeContext();
+        } catch {
+          showAlert("网络错误，请稍后重试。");
+        } finally {
+          loginSubmit.disabled = false;
+        }
+      });
+
+      approveBtn.addEventListener("click", () => submitDecision("approve"));
+      denyBtn.addEventListener("click", () => submitDecision("deny"));
+      switchAccountBtn.addEventListener("click", () => {
+        clearToken();
+        showAlert("");
+        showPanel(loginPanel);
+        loginInput.focus();
+      });
+
+      loadAuthorizeContext();
+    </script>
+  </body>
+</html>

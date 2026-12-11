@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Void · 入口</title>
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --card: #141922;
+        --border: #232a37;
+        --text: #e6e8ec;
+        --muted: #8b95a7;
+        --accent: #6c8cff;
+        --disabled: #2a303c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(1200px 600px at 20% -10%, #1b2440 0%, var(--bg) 55%);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      main { width: min(720px, 100%); }
+      h1 { margin: 0 0 6px; font-size: 1.5rem; text-align: center; }
+      p.sub { margin: 0 0 28px; color: var(--muted); text-align: center; font-size: 0.9rem; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      a.entry {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 26px 24px;
+        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+        position: relative;
+      }
+      a.entry:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+        background: #171d28;
+      }
+      a.entry .icon { font-size: 1.8rem; margin-bottom: 14px; }
+      a.entry h2 { margin: 0 0 6px; font-size: 1.1rem; }
+      a.entry p { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+      a.entry .path {
+        display: inline-block;
+        margin-top: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+        color: var(--accent);
+      }
+      /* Disabled (feature turned off / unreachable) */
+      a.entry.disabled {
+        pointer-events: none;
+        opacity: 0.45;
+        background: var(--disabled);
+        border-color: var(--border);
+      }
+      a.entry.disabled .path { color: var(--muted); }
+      a.entry.checking {
+        pointer-events: none;
+        opacity: 0.6;
+      }
+      a.entry .badge {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        font-size: 0.7rem;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(139,149,167,0.15);
+        color: var(--muted);
+        display: none;
+      }
+      a.entry.checking .badge,
+      a.entry.disabled .badge { display: inline-block; }
+      .login-hint { text-align: center; margin-top: 26px; font-size: 0.85rem; }
+      .login-hint a { color: var(--muted); text-decoration: none; }
+      .login-hint a:hover { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Void 控制台</h1>
+      <p class="sub">选择一个入口</p>
+
+      <div class="grid">
+        <a class="entry checking" id="scalarEntry" data-check="/scalar" href="/scalar" aria-disabled="true">
+          <span class="badge">检测中...</span>
+          <div class="icon">📘</div>
+          <h2>API 文档</h2>
+          <p>基于 OpenAPI 的交互式 API 参考，可在页面内直接调试接口。</p>
+          <span class="path" id="scalarPath">/scalar</span>
+        </a>
+
+        <a class="entry checking" id="hangfireEntry" data-check="/hangfire" href="/hangfire" aria-disabled="true">
+          <span class="badge">检测中...</span>
+          <div class="icon">⚙️</div>
+          <h2>Hangfire 仪表盘</h2>
+          <p>查看后台任务、队列、重试与定时任务的运行状态（需管理员登录）。</p>
+          <span class="path" id="hangfirePath">/hangfire</span>
+        </a>
+      </div>
+
+      <p class="login-hint" id="authHint"></p>
+    </main>
+
+    <script>
+      const RETRY_INTERVAL_MS = 1500;
+      const REQUEST_TIMEOUT_MS = 3000;
+
+      const entries = {
+        scalar: {
+          link: document.getElementById("scalarEntry"),
+          pathEl: document.getElementById("scalarPath"),
+        },
+        hangfire: {
+          link: document.getElementById("hangfireEntry"),
+          pathEl: document.getElementById("hangfirePath"),
+        },
+      };
+
+      function setEntryState(entry, state, badgeText) {
+        const { link } = entry;
+        const badge = link.querySelector(".badge");
+        link.classList.remove("checking", "disabled");
+
+        if (state === "enabled") {
+          link.removeAttribute("aria-disabled");
+          return;
+        }
+
+        link.classList.add(state);
+        link.setAttribute("aria-disabled", "true");
+        if (badge && badgeText) {
+          badge.textContent = badgeText;
+        }
+      }
+
+      // Single reusable click guard so entries can transition freely between checking/disabled/enabled.
+      Object.values(entries).forEach(({ link }) => {
+        link.addEventListener("click", (e) => {
+          if (link.classList.contains("disabled") || link.classList.contains("checking")) {
+            e.preventDefault();
+          }
+        });
+      });
+
+      async function fetchWithTimeout(url, options = {}) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+        try {
+          return await fetch(url, { ...options, cache: "no-store", signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      // Probe an enabled entry:
+      // - "enabled": route exists (200/301/302/401/403 or opaque redirect)
+      // - "disabled": route is definitely not mounted (404)
+      // - "checking": network error, timeout, or 5xx (service still starting / restarting)
+      async function probeEntry(entry) {
+        const url = entry.link.dataset.check;
+        try {
+          const res = await fetchWithTimeout(url, { method: "GET", redirect: "manual", credentials: "omit" });
+          if (res.type === "opaqueredirect") return "enabled";
+          if (res.status === 404) return "disabled";
+          if (res.status >= 500 || res.status === 0) return "checking";
+          return "enabled";
+        } catch {
+          return "checking";
+        }
+      }
+
+      function applyEntryPath(entry, path) {
+        if (!path) return;
+        entry.link.dataset.check = path;
+        entry.link.href = path;
+        entry.pathEl.textContent = path;
+      }
+
+      let retryTimer = null;
+      let checkingInFlight = false;
+
+      function clearRetryTimer() {
+        if (retryTimer !== null) {
+          clearTimeout(retryTimer);
+          retryTimer = null;
+        }
+      }
+
+      function scheduleRetry() {
+        clearRetryTimer();
+        if (document.hidden) return;
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          refreshEntries();
+        }, RETRY_INTERVAL_MS);
+      }
+
+      async function refreshEntries() {
+        if (checkingInFlight) return;
+        checkingInFlight = true;
+        clearRetryTimer();
+
+        let needRetry = false;
+
+        try {
+          const res = await fetchWithTimeout("/portal/config");
+          if (!res.ok) {
+            throw new Error(`Config status ${res.status}`);
+          }
+
+          const cfg = await res.json();
+          applyEntryPath(entries.scalar, cfg?.scalarPath);
+          applyEntryPath(entries.hangfire, cfg?.hangfirePath);
+
+          const checks = [
+            { entry: entries.scalar, enabled: cfg?.scalarEnabled },
+            { entry: entries.hangfire, enabled: cfg?.hangfireEnabled },
+          ];
+
+          await Promise.all(
+            checks.map(async ({ entry, enabled }) => {
+              if (enabled === false) {
+                setEntryState(entry, "disabled", "未启用");
+                return;
+              }
+
+              const result = await probeEntry(entry);
+              if (result === "enabled") {
+                setEntryState(entry, "enabled");
+              } else if (result === "disabled") {
+                setEntryState(entry, "disabled", "未启用");
+              } else {
+                setEntryState(entry, "checking", "等待启动...");
+                needRetry = true;
+              }
+            })
+          );
+        } catch {
+          // Server is still starting or unreachable; keep retrying until it responds.
+          Object.values(entries).forEach((entry) => setEntryState(entry, "checking", "等待启动..."));
+          needRetry = true;
+        } finally {
+          checkingInFlight = false;
+          if (needRetry) {
+            scheduleRetry();
+          }
+        }
+      }
+
+      refreshEntries();
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          refreshEntries();
+        } else {
+          clearRetryTimer();
+        }
+      });
+      window.addEventListener("online", refreshEntries);
+      window.addEventListener("pageshow", refreshEntries);
+
+      // Reflect login/logout in Scalar or another portal tab without requiring a refresh.
+      const hint = document.getElementById("authHint");
+      function renderLoginState() {
+        const token = localStorage.getItem("accessToken");
+        if (!token) {
+          hint.innerHTML = '<a href="/portal/login">登录 →</a>';
+          return;
+        }
+
+        hint.innerHTML = '已登录 · <a href="#" id="logout">退出</a>';
+        document.getElementById("logout").addEventListener("click", async (e) => {
+          e.preventDefault();
+          try {
+            const response = await fetch("/portal/logout", { method: "POST", cache: "no-store" });
+            if (!response.ok) throw new Error("Logout failed");
+            // Wait for cookie deletion before announcing logout to other tabs.
+            localStorage.removeItem("accessToken");
+            renderLoginState();
+          } catch {
+            hint.textContent = "退出失败，请刷新后重试。";
+          }
+        });
+      }
+
+      renderLoginState();
+      window.addEventListener("storage", (event) => {
+        if (event.storageArea === localStorage && (event.key === "accessToken" || event.key === null)) {
+          renderLoginState();
+        }
+      });
+      window.addEventListener("pageshow", renderLoginState);
+    </script>
+  </body>
+</html>

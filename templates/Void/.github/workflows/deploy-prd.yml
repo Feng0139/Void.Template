@@ -1,0 +1,77 @@
+name: Deploy to Production
+run-name: "[PRD] Deploy ${{ github.event.release.tag_name }} · attempt ${{ github.run_attempt }}"
+
+on:
+  release:
+    types: [published]
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Build the docker prd image
+        run: docker build . --file Dockerfile --build-arg RELEASE_VERSION=${{ github.event.release.tag_name }} --tag ${{ secrets.ALIYUN_DOCKER_REPO }}:${{ github.event.release.tag_name }}
+      - name: Login to aliyun docker repository
+        run: docker login --username=${{ secrets.ALIYUN_USERNAME }} -p ${{ secrets.ALIYUN_PWD }} ${{ secrets.ALIYUN_DOCKER_REPO }}
+      - name: Push image to aliyun docker repository
+        run: docker push ${{ secrets.ALIYUN_DOCKER_REPO }}:${{ github.event.release.tag_name }}
+
+  deployment:
+
+    runs-on: [self-hosted, linux, x64, ubuntu]
+    needs: [build]
+
+    steps:
+      - name: Update IMAGE in .env
+        env:
+          ENV_FILE: /home/void_template/.env
+          NEW_IMAGE: ${{ secrets.ALIYUN_DOCKER_REPO }}:${{ github.event.release.tag_name }}
+        run: |
+          mkdir -p "$(dirname "$ENV_FILE")"
+          touch "$ENV_FILE"
+          TMP_FILE="$(mktemp "${ENV_FILE}.XXXXXX")"
+          trap 'rm -f "$TMP_FILE"' EXIT
+          awk '
+            BEGIN { updated = 0 }
+            /^IMAGE=/ {
+              if (!updated) {
+                print "IMAGE=" ENVIRON["NEW_IMAGE"]
+                updated = 1
+              }
+              next
+            }
+            { print }
+            END {
+              if (!updated) {
+                print "IMAGE=" ENVIRON["NEW_IMAGE"]
+              }
+            }
+          ' "$ENV_FILE" > "$TMP_FILE"
+          chmod --reference="$ENV_FILE" "$TMP_FILE"
+          mv "$TMP_FILE" "$ENV_FILE"
+      - name: Login to aliyun docker repository
+        run: docker login --username=${{ secrets.ALIYUN_USERNAME }} -p ${{ secrets.ALIYUN_PWD }} ${{ secrets.ALIYUN_DOCKER_REPO }}
+      - name: Deploy docker container
+        run: |
+          docker compose -f /home/void_template/docker-compose.yml --project-directory /home/void_template pull
+          docker compose -f /home/void_template/docker-compose.yml --project-directory /home/void_template up -d
+      - name: Clean up old images
+        run: |
+          KEEP_IMAGES=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep '${{ secrets.ALIYUN_DOCKER_REPO }}:' | grep -v 'all-in-one-' | sort -r | head -3)
+          ALL_IMAGES=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep '${{ secrets.ALIYUN_DOCKER_REPO }}:' | grep -v 'all-in-one-')
+          for IMG in $ALL_IMAGES; do
+            if ! echo "$KEEP_IMAGES" | grep -q "$IMG"; then
+              echo "Removing old image: $IMG"
+              docker rmi "$IMG" || true
+            fi
+          done
